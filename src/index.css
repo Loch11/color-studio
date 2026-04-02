@@ -1,0 +1,72 @@
+/* ── Reset ────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Design tokens ────────────────────────── */
+:root {
+  --black:    #0d0d0d;
+  --white:    #ffffff;
+  --off-white: #f5f5f3;
+  --gray-100: #f0f0ee;
+  --gray-200: #e0e0de;
+  --gray-400: #a8a8a6;
+  --gray-600: #6a6a68;
+  --gray-800: #2e2e2c;
+
+  --font-head: 'Barlow Condensed', 'Arial Black', Impact, sans-serif;
+  --font-body: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* ── Base ─────────────────────────────────── */
+html {
+  font-size: 16px;
+  background: var(--white);
+}
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* ── Range input reset ────────────────────── */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: var(--gray-200);
+  outline: none;
+  cursor: pointer;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--black);
+  border: 2px solid var(--white);
+  box-shadow: 0 0 0 1.5px var(--black);
+  cursor: pointer;
+}
+input[type='range']::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--black);
+  border: 2px solid var(--white);
+  box-shadow: 0 0 0 1.5px var(--black);
+  cursor: pointer;
+}
+
+/* ── Number input spinner hide ─────────────── */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; }
+input[type='number'] { -moz-appearance: textfield; }

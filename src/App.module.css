@@ -1,0 +1,336 @@
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+/* ── Masthead ─────────────────────────────── */
+.masthead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.title {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.subtitle {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+/* ── Panel label ─────────────────────────── */
+.panelLabel {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--soft);
+  border-bottom: 0.5px solid var(--mid);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+/* ── Layout ───────────────────────────────── */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+  margin-bottom: 2.5rem;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Wheel panel ─────────────────────────── */
+.wheelWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.lightnessRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.rangeLabel {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--soft);
+  min-width: 1.2rem;
+}
+
+.rangeVal {
+  font-size: 10px;
+  font-family: var(--mono);
+  color: var(--soft);
+  min-width: 2rem;
+  text-align: right;
+}
+
+.selectedBlock {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0.5px solid var(--mid);
+  padding: 0;
+  overflow: hidden;
+}
+
+.selectedSwatch {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.selectedInfo {
+  flex: 1;
+  padding: 10px 12px;
+}
+
+.selectedHex {
+  font-size: 15px;
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: color 0.1s;
+}
+
+.selectedHex:hover {
+  color: var(--soft);
+}
+
+.selectedRgb {
+  font-size: 10px;
+  color: var(--soft);
+  font-family: var(--mono);
+  margin-top: 2px;
+}
+
+/* ── Input panel ─────────────────────────── */
+.inputsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.inputLabel {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.textInput {
+  width: 100%;
+  background: transparent;
+  border: 0.5px solid var(--mid);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 7px 10px;
+  outline: none;
+  transition: border-color 0.15s;
+  border-radius: 0;
+}
+
+.textInput:focus {
+  border-color: var(--ink);
+}
+
+.textInput::placeholder {
+  color: var(--soft);
+}
+
+.tripleInputs,
+.quadInputs {
+  display: grid;
+  gap: 6px;
+}
+
+.tripleInputs {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.quadInputs {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.tripleInputs .textInput,
+.quadInputs .textInput {
+  text-align: center;
+  padding: 7px 4px;
+}
+
+.tripleLabels,
+.quadLabels {
+  display: grid;
+  gap: 6px;
+}
+
+.tripleLabels {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.quadLabels {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.tripleLabels span,
+.quadLabels span {
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--soft);
+  text-align: center;
+}
+
+/* ── Hue strip ───────────────────────────── */
+.hueStrip {
+  position: relative;
+  height: 8px;
+  margin-top: 1.5rem;
+  overflow: visible;
+}
+
+.hueStripInner {
+  width: 100%;
+  height: 100%;
+}
+
+.hueMarker {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  pointer-events: none;
+}
+
+/* ── Harmony section ─────────────────────── */
+.harmonySection {
+  border-top: 1px solid var(--mid);
+  padding-top: 2rem;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  border: 0.5px solid var(--mid);
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.tab {
+  flex: 1;
+  min-width: fit-content;
+  padding: 8px 6px;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: transparent;
+  border: none;
+  border-right: 0.5px solid var(--mid);
+  color: var(--soft);
+  cursor: pointer;
+  font-family: var(--mono);
+  transition: background 0.12s, color 0.12s;
+  white-space: nowrap;
+}
+
+.tab:last-child {
+  border-right: none;
+}
+
+.tab:hover {
+  background: var(--faint);
+  color: var(--ink);
+}
+
+.tabActive {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.tabActive:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.swatchesGrid {
+  display: grid;
+  gap: 10px;
+}
+
+/* ── Footer ──────────────────────────────── */
+.footer {
+  margin-top: 3rem;
+  border-top: 0.5px solid var(--mid);
+  padding-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+/* ── Responsive ──────────────────────────── */
+@media (max-width: 640px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .tabs {
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    flex: none;
+    width: 50%;
+    border-bottom: 0.5px solid var(--mid);
+    border-right: none;
+  }
+
+  .tab:nth-child(odd) {
+    border-right: 0.5px solid var(--mid);
+  }
+
+  .masthead {
+    flex-direction: column;
+    gap: 4px;
+  }
+}

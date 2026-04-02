@@ -1,0 +1,93 @@
+.card {
+  display: flex;
+  align-items: stretch;
+  border: 0.5px solid var(--mid);
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+
+.card:hover {
+  border-color: var(--soft);
+}
+
+.block {
+  width: 88px;
+  min-height: 72px;
+  flex-shrink: 0;
+  transition: width 0.2s;
+}
+
+.info {
+  padding: 10px 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.role {
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin-bottom: 2px;
+}
+
+.hex {
+  font-size: 15px;
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.vals {
+  font-size: 10px;
+  color: var(--soft);
+  font-family: var(--mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  border-left: 0.5px solid var(--mid);
+}
+
+.btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-bottom: 0.5px solid var(--mid);
+  padding: 0 14px;
+  cursor: pointer;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--soft);
+  font-family: var(--mono);
+  transition: background 0.12s, color 0.12s;
+  min-width: 52px;
+}
+
+.btn:last-child {
+  border-bottom: none;
+}
+
+.btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (max-width: 480px) {
+  .block {
+    width: 60px;
+  }
+  .vals {
+    display: none;
+  }
+}
